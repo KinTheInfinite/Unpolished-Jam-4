@@ -25,6 +25,6 @@ public class MenuManager : MonoBehaviour
 
     public void LoadMainScene()
     {
-        SceneManager.LoadScene("Testing");
+        SceneManager.LoadScene("Main");
     }
 }

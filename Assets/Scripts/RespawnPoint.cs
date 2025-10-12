@@ -31,6 +31,7 @@ public class RespawnPoint : MonoBehaviour
             current = this;
             ParticleManager.SpawnCheckpointParticles(transform.position + new Vector3(0, -0.15f, 0));
             TextManager.ShowCheckpointText(transform.position);
+            AudioManager.PlayCheckpointAudio();
         }
     }
 }

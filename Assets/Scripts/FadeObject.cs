@@ -4,9 +4,9 @@ public class FadeObject : MonoBehaviour
 {
     private float remaining_time = 0;
 
-    private void Update()
+    private void FixedUpdate()
     {
-        remaining_time -= Time.deltaTime;
+        remaining_time -= Time.fixedDeltaTime;
         if(remaining_time < 0)
         {
             gameObject.SetActive(false);
@@ -22,5 +22,10 @@ public class FadeObject : MonoBehaviour
     {
         gameObject.SetActive(true);
         remaining_time = seconds;
+    }
+
+    public float GetRemainingTime()
+    {
+        return remaining_time;
     }
 }

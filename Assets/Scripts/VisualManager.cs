@@ -105,4 +105,22 @@ public class VisualManager : MonoBehaviour
         SetDesiredTemperature(-50);
         MusicManager.PlayIceySong();
     }
+
+    public static void SetFinalWeather()
+    {
+        SetDesiredLightColor(new Color32(255, 255, 255, 255));
+        SetDesiredLightIntensity(0.8f);
+        SetDesiredBackgroundColor(new Color32(100, 0, 50, 255));
+        SetDesiredTemperature(0);
+        MusicManager.PlayFinalSong();
+    }
+
+    public static void SetFinalWeatherNoMusic()
+    {
+        SetDesiredLightColor(new Color32(255, 255, 255, 255));
+        SetDesiredLightIntensity(0.8f);
+        SetDesiredBackgroundColor(new Color32(100, 0, 50, 255));
+        SetDesiredTemperature(0);
+        MusicManager.EndCurrentSong();
+    }
 }

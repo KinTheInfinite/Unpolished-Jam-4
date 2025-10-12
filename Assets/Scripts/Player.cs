@@ -75,12 +75,12 @@ public class Player : MonoBehaviour
         {
             noclipping = !noclipping;
         }
-        if (noclipping)
+        /*if (noclipping)
         {
             rb.MovePosition(rb.position + input_actions.Player.Move.ReadValue<Vector2>() * Time.fixedDeltaTime * 30);
             rb.linearVelocity = new Vector3(0, 0, 0);
             return;
-        }
+        }*/
         Vector2 velocity = rb.linearVelocity;
         if (IsGrounded())
         {
@@ -181,6 +181,7 @@ public class Player : MonoBehaviour
             {
                 movement_state = MovementState.JUMPING;
             }
+            AudioManager.PlayJumpAudio();
         }
         if (dash_charge && input_actions.Player.Sprint.WasPressedThisFrame() && Time.time > last_dash_time + 0.4f && can_dash)
         {
@@ -198,6 +199,7 @@ public class Player : MonoBehaviour
             {
                 movement_state = MovementState.DASH_RIGHT;
             }
+            AudioManager.PlayDashAudio();
         }
         if (movement_state == MovementState.FALLING && input_actions.Player.Jump.WasPressedThisFrame() && can_double_jump && double_jump_charge)
         {
@@ -205,6 +207,7 @@ public class Player : MonoBehaviour
             last_jump_time = Time.time;
             movement_state = MovementState.JUMPING;
             double_jump_charge = false;
+            AudioManager.PlayDoubleJumpAudio();
         }
         if (velocity.y < 0 && movement_state == MovementState.JUMPING)
         {
@@ -228,6 +231,10 @@ public class Player : MonoBehaviour
         Vector2 velocity = rb.linearVelocity;
         velocity += add;
         rb.linearVelocity = velocity;
+        if(add.y > 0.01f && movement_state == MovementState.JUMPING)
+        {
+            movement_state = MovementState.FALLING;
+        }
     }
 
     public bool IsGrounded()

@@ -26,6 +26,7 @@ public class Pickup : MonoBehaviour
         {
             Destroy(this.gameObject);
             on_trigger.Invoke();
+            AudioManager.PlayFragmentAudio();
         }
     }
 }

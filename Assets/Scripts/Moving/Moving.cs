@@ -31,7 +31,7 @@ public class Moving : MonoBehaviour
     {
         MovingGoal current_goal = GetCurrentGoal();
         MovingGoal previous_goal = GetPreviousGoal();
-        float percentage_completion = Mathf.Min(current_time / time_to_complete, 1);
+        float percentage_completion = Mathf.Max(Mathf.Min(current_time / time_to_complete, 1), 0);
         Vector3 difference = current_goal.transform.position - previous_goal.transform.position;
         difference.z = 0;
         Vector3 new_position = previous_goal.transform.position + difference * percentage_completion;
@@ -73,7 +73,7 @@ public class Moving : MonoBehaviour
         MovingGoal previous_goal = GetCurrentGoal();
         index %= goals.Count;
         current_index = index;
-        current_time %= time_to_complete + previous_goal.stop_time;
+        current_time -= time_to_complete + previous_goal.stop_time;
         MovingGoal current_goal = GetCurrentGoal();
         if (current_goal.MovesBySpeed())
         {
